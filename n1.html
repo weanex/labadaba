@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <script>
+        // a. 
+        let x = prompt("a. Введите x для sin(x):", 0);
+        alert(`sin(${x}) = ${Math.sin(parseFloat(x))}`);
+
+        // b. 
+        let x1 = parseFloat(prompt("b. Введите x1 левой нижней вершины:"));
+        let y1 = parseFloat(prompt("Введите y1 левой нижней вершины:"));
+        let x2 = parseFloat(prompt("Введите x2 правой верхней вершины:"));
+        let y2 = parseFloat(prompt("Введите y2 правой верхней вершины:"));
+        let px = parseFloat(prompt("Введите x точки:"));
+        let py = parseFloat(prompt("Введите y точки:"));
+        let minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
+        let minY = Math.min(y1, y2), maxY = Math.max(y1, y2);
+        let inside = (px >= minX && px <= maxX && py >= minY && py <= maxY);
+        alert(`Точка ${inside ? "принадлежит" : "не принадлежит"} квадрату`);
+
+        // c. 
+        let n = parseInt(prompt("c. Введите натуральное число:"));
+        let can = false;
+        for (let a = 1; a * a <= n; a++) {
+            let b2 = n - a * a;
+            let b = Math.sqrt(b2);
+            if (Number.isInteger(b) && b >= 1) {
+                can = true;
+                break;
+            }
+        }
+        alert(`${n} ${can ? "можно" : "нельзя"} представить как сумму двух квадратов натуральных чисел`);
+
+        // d. 
+        let email = prompt("d. Введите email:");
+        if (!email.includes('@')) {
+            alert("Предупреждение: email не содержит символ @");
+        } else {
+            alert("email корректен");
+        }
+
+        // e. 
+        let s = prompt("e. Введите строку:");
+        let latinCount = 0;
+        for (let ch of s) {
+            if (/[a-zA-Z]/.test(ch)) latinCount++;
+        }
+        let percent = (latinCount / s.length) * 100;
+        alert(`Доля латинских букв: ${percent.toFixed(2)}%`);
+
+        // f. 
+        let sWords = prompt("f. Введите строку из слов, разделенных пробелами:");
+        let words = sWords.trim().split(/\s+/);
+        let uniqueWords = [];
+        for (let w of words) {
+            if (!uniqueWords.includes(w)) uniqueWords.push(w);
+        }
+        alert("Результат: " + uniqueWords.join(" "));
+
+        // g. 
+        let nArr = parseInt(prompt("g. Введите n:"));
+        let arr = Array.from({ length: nArr }, () => Math.floor(Math.random() * 100));
+        let output = "";
+        for (let i = arr.length - 1; i >= 0; i--) {
+            output += arr[i] + " ";
+            if ((arr.length - i) % 5 === 0) output += "\n";
+        }
+        alert("Массив в обратном порядке по 5 чисел:\n" + output);
+
+        // h. 
+        let order = parseInt(prompt("h. Введите порядок матрицы n:"));
+        let matrix = Array.from({ length: order }, () =>
+            Array.from({ length: order }, () => Math.floor(Math.random() * 21) - 10)
+        );
+        let diagValues = [];
+        for (let i = 0; i < order; i++) {
+            diagValues.push(matrix[i][i]);
+            if (i !== order - 1 - i) diagValues.push(matrix[i][order - 1 - i]);
+        }
+        let maxDiag = Math.max(...diagValues);
+        let minDiag = Math.min(...diagValues);
+        for (let i = 0; i < order; i++) {
+            let val1 = matrix[i][i];
+            let val2 = matrix[i][order - 1 - i];
+            if (val1 !== maxDiag && val1 !== minDiag) matrix[i][i] = 0;
+            if (val2 !== maxDiag && val2 !== minDiag) matrix[i][order - 1 - i] = 0;
+        }
+        alert("Матрица после замен:\n" + matrix.map(row => row.join("\t")).join("\n"));
+
+        // i. 
+        let days = parseInt(prompt("i. Введите n дней:"));
+        let futureDate = new Date();
+        futureDate.setDate(futureDate.getDate() + days);
+        alert(`Текущая дата + ${days} дней = ${futureDate.toLocaleDateString()}`);
+
+        // j. 
+        let today = new Date();
+        let target = new Date(today.getFullYear(), 8, 1);
+        if (today > target) target.setFullYear(target.getFullYear() + 1);
+        let monthsLeft = (target.getFullYear() - today.getFullYear()) * 12 + (target.getMonth() - today.getMonth());
+        alert(`До 1 сентября осталось ${monthsLeft} месяцев`);
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 14pt;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            width: 250px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background-color: white;
+        }
+        
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 15px;
+        }
+        
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+        
+        .card p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h2> Генерация карточек</h2>
+
+<div id="cardsContainer" class="cards-container"></div>
+
+<script>
+    
+    const firstNames = ['Иван', 'Пётр', 'Алексей', 'Дмитрий', 'Сергей', 'Андрей', 'Максим', 'Владимир', 'Николай', 'Евгений'];
+    
+   
+    const lastNames = ['Иванов', 'Петров', 'Сидоров', 'Кузнецов', 'Смирнов', 'Васильев', 'Попов', 'Соколов', 'Михайлов', 'Фёдоров'];
+    
+    
+    function generateRandomName() {
+        const randomFirstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+        const randomLastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+        return `${randomFirstName} ${randomLastName}`;
+    }
+    
+    
+    function createCard(counter) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        
+        
+        const img = document.createElement('img');
+        img.src = `https://thispersondoesnotexist.com/?${counter}`;
+        img.alt = 'Random person';
+        
+        //  контент карточки
+        const cardContent = document.createElement('div');
+        cardContent.className = 'card-content';
+        
+        const title = document.createElement('h3');
+        title.textContent = generateRandomName();
+        
+        const description = document.createElement('p');
+        description.textContent = 'Случайно сгенерированная карточка';
+        
+        cardContent.appendChild(title);
+        cardContent.appendChild(description);
+        
+        card.appendChild(img);
+        card.appendChild(cardContent);
+        
+        return card;
+    }
+    
+    
+    const container = document.getElementById('cardsContainer');
+    let cardCount = 0;
+    let intervalId = null;
+    
+    
+    function addCard() {
+        if (cardCount >= 6) {
+            // создано 6 карточек
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+            return;
+        }
+        
+        cardCount++;
+        const newCard = createCard(cardCount);
+        container.appendChild(newCard);
+    }
+    
+    
+    intervalId = setInterval(addCard, 2000);
+</script>
+
+</body>
+</html>

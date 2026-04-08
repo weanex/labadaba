@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задание 8 - Создание списка</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        ul {
+            margin-top: 20px;
+            padding-left: 20px;
+        }
+        li {
+            margin: 5px 0;
+        }
+        button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2> Интерфейс для создания списка</h2>
+
+<button onclick="createList()">Создать список</button>
+
+<ul id="dynamicList"></ul>
+
+<script>
+    function createList() {
+       
+        let count = prompt('Введите количество пунктов списка:', '3');
+        
+        if (count === null || count === '') {
+            return; 
+        }
+        
+        count = parseInt(count);
+        
+        if (isNaN(count) || count <= 0) {
+            alert('Введите корректное положительное число');
+            return;
+        }
+        
+        const ul = document.getElementById('dynamicList');
+        ul.innerHTML = ''; 
+        
+        for (let i = 1; i <= count; i++) {
+            let content = prompt(`Введите содержимое пункта ${i}:`, `Пункт ${i}`);
+            
+            if (content === null) {
+                content = `Пункт ${i}`; 
+            }
+            
+            const li = document.createElement('li');
+            li.textContent = content;
+            ul.appendChild(li);
+        }
+    }
+</script>
+
+</body>
+</html>
